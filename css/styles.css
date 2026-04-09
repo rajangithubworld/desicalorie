@@ -1,0 +1,572 @@
+/* ============================================
+   DesiCalorie Tracker — Custom Styles
+   "Healthy India" Design System
+   ============================================ */
+
+/* --- CSS Custom Properties --- */
+:root {
+    --green-deep: #1B5E20;
+    --green-vibrant: #4CAF50;
+    --green-medium: #66BB6A;
+    --green-light: #E8F5E9;
+    --green-glow: rgba(76, 175, 80, 0.35);
+
+    --orange-saffron: #FF6F00;
+    --orange-warm: #FFA726;
+    --orange-light: #FFF3E0;
+    --orange-glow: rgba(255, 111, 0, 0.3);
+
+    --cream: #FEFDF8;
+    --cream-dark: #F5F0E6;
+    --charcoal: #212121;
+    --gray-soft: #757575;
+    --gray-border: #E0E0E0;
+    --white: #FFFFFF;
+
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+    --shadow-md: 0 4px 14px rgba(0,0,0,0.08);
+    --shadow-lg: 0 10px 30px rgba(0,0,0,0.10);
+    --shadow-xl: 0 20px 50px rgba(0,0,0,0.12);
+
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 24px;
+    --radius-full: 9999px;
+
+    --transition-fast: 150ms ease;
+    --transition-base: 250ms ease;
+    --transition-slow: 400ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* --- Base Reset & Typography --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--cream);
+    color: var(--charcoal);
+    line-height: 1.6;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Outfit', sans-serif;
+    line-height: 1.2;
+}
+
+/* --- Background Pattern --- */
+.bg-pattern {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.03;
+    background-image: 
+        radial-gradient(circle at 20% 30%, var(--green-vibrant) 1px, transparent 1px),
+        radial-gradient(circle at 80% 70%, var(--orange-saffron) 1px, transparent 1px),
+        radial-gradient(circle at 50% 50%, var(--green-deep) 0.5px, transparent 0.5px);
+    background-size: 60px 60px, 80px 80px, 40px 40px;
+}
+
+/* --- Gradient Text --- */
+.gradient-text-green {
+    background: linear-gradient(135deg, var(--green-deep), var(--green-vibrant));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.gradient-text-saffron {
+    background: linear-gradient(135deg, var(--orange-saffron), var(--orange-warm));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* --- Search Input --- */
+.search-container {
+    position: relative;
+    width: 100%;
+    max-width: 640px;
+    margin: 0 auto;
+}
+
+.search-input {
+    width: 100%;
+    padding: 18px 60px 18px 24px;
+    font-family: 'Inter', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 400;
+    color: var(--charcoal);
+    background: var(--white);
+    border: 2px solid var(--gray-border);
+    border-radius: var(--radius-xl);
+    outline: none;
+    transition: all var(--transition-base);
+    box-shadow: var(--shadow-sm);
+}
+
+.search-input::placeholder {
+    color: #BDBDBD;
+}
+
+.search-input:focus {
+    border-color: var(--green-vibrant);
+    box-shadow: 0 0 0 4px var(--green-glow), var(--shadow-md);
+}
+
+.search-button {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 48px;
+    height: 48px;
+    border: none;
+    border-radius: var(--radius-full);
+    background: linear-gradient(135deg, var(--green-vibrant), var(--green-deep));
+    color: var(--white);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--transition-base);
+    box-shadow: 0 2px 8px rgba(27, 94, 32, 0.3);
+}
+
+.search-button:hover {
+    transform: translateY(-50%) scale(1.05);
+    box-shadow: 0 4px 16px rgba(27, 94, 32, 0.4);
+}
+
+.search-button:active {
+    transform: translateY(-50%) scale(0.97);
+}
+
+.search-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: translateY(-50%);
+}
+
+/* --- Suggestions Dropdown --- */
+.suggestions-dropdown {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+    background: var(--white);
+    border: 1px solid var(--gray-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    z-index: 50;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.suggestions-dropdown.visible {
+    max-height: 360px;
+    overflow-y: auto;
+    opacity: 1;
+    padding: 6px;
+}
+
+.suggestion-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    font-size: 0.92rem;
+}
+
+.suggestion-item:hover,
+.suggestion-item.active {
+    background: var(--green-light);
+}
+
+.suggestion-name {
+    color: var(--charcoal);
+    font-weight: 500;
+    text-transform: capitalize;
+}
+
+.suggestion-cal {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 600;
+    font-size: 0.82rem;
+    color: var(--orange-saffron);
+    white-space: nowrap;
+    margin-left: 12px;
+}
+
+/* --- Example Chips --- */
+.chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 16px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--green-deep);
+    background: var(--green-light);
+    border: 1px solid rgba(76, 175, 80, 0.2);
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    user-select: none;
+}
+
+.chip:hover {
+    background: rgba(76, 175, 80, 0.15);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-sm);
+}
+
+.chip:active {
+    transform: translateY(0);
+}
+
+/* --- Results Card --- */
+.result-card {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+    transition: all var(--transition-slow);
+    border: 1px solid rgba(0,0,0,0.04);
+    animation: slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.result-card:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-2px);
+}
+
+.result-card-header {
+    background: linear-gradient(135deg, var(--green-light), var(--orange-light));
+    padding: 24px 28px;
+    border-bottom: 1px solid rgba(0,0,0,0.04);
+}
+
+.result-card-body {
+    padding: 24px 28px;
+}
+
+.calorie-badge {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 4px;
+    padding: 8px 18px;
+    background: linear-gradient(135deg, var(--orange-saffron), var(--orange-warm));
+    color: var(--white);
+    border-radius: var(--radius-full);
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: 1.4rem;
+    box-shadow: 0 3px 12px var(--orange-glow);
+    animation: pulseGlow 2s infinite;
+}
+
+.calorie-badge .unit {
+    font-size: 0.85rem;
+    font-weight: 500;
+    opacity: 0.9;
+}
+
+/* --- Nutrition Grid --- */
+.nutrition-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 12px;
+}
+
+.nutrient-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px 12px;
+    background: var(--cream);
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(0,0,0,0.04);
+    transition: all var(--transition-fast);
+}
+
+.nutrient-item:hover {
+    background: var(--green-light);
+    transform: translateY(-1px);
+}
+
+.nutrient-value {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: var(--green-deep);
+}
+
+.nutrient-label {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--gray-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 4px;
+}
+
+/* --- Serving Info --- */
+.serving-info {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    background: var(--cream);
+    border-radius: var(--radius-full);
+    font-size: 0.82rem;
+    color: var(--gray-soft);
+    border: 1px solid var(--gray-border);
+}
+
+/* --- Loading Skeleton --- */
+.skeleton {
+    position: relative;
+    overflow: hidden;
+    background: #F0F0F0;
+    border-radius: var(--radius-md);
+}
+
+.skeleton::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(255,255,255,0.6) 50%,
+        transparent 100%
+    );
+    animation: shimmer 1.5s infinite;
+}
+
+.skeleton-title {
+    width: 60%;
+    height: 28px;
+    margin-bottom: 12px;
+}
+
+.skeleton-badge {
+    width: 140px;
+    height: 40px;
+    border-radius: var(--radius-full);
+}
+
+.skeleton-grid-item {
+    height: 80px;
+}
+
+/* --- Empty / Error States --- */
+.empty-state {
+    text-align: center;
+    padding: 48px 24px;
+}
+
+.empty-state-icon {
+    font-size: 3.5rem;
+    margin-bottom: 16px;
+    display: block;
+}
+
+.error-card {
+    background: #FFF5F5;
+    border: 1px solid #FFCDD2;
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    text-align: center;
+}
+
+.error-card .error-icon {
+    color: #E53935;
+}
+
+/* --- Footer --- */
+.footer {
+    background: var(--green-deep);
+    color: rgba(255,255,255,0.8);
+    padding: 24px;
+    text-align: center;
+    font-size: 0.85rem;
+}
+
+.footer a {
+    color: var(--orange-warm);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+}
+
+.footer a:hover {
+    color: var(--white);
+}
+
+/* --- Animations --- */
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulseGlow {
+    0%, 100% {
+        box-shadow: 0 3px 12px var(--orange-glow);
+    }
+    50% {
+        box-shadow: 0 3px 20px rgba(255, 111, 0, 0.5);
+    }
+}
+
+@keyframes shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.92);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* --- Spinner --- */
+.spinner {
+    width: 20px;
+    height: 20px;
+    border: 2.5px solid rgba(255,255,255,0.3);
+    border-top-color: var(--white);
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* --- Multiple Results Divider --- */
+.result-divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gray-border), transparent);
+    margin: 8px 0;
+}
+
+/* --- Responsive --- */
+@media (max-width: 640px) {
+    .search-input {
+        padding: 16px 56px 16px 18px;
+        font-size: 0.95rem;
+    }
+    
+    .search-button {
+        width: 42px;
+        height: 42px;
+    }
+
+    .result-card-header,
+    .result-card-body {
+        padding: 18px 20px;
+    }
+
+    .calorie-badge {
+        font-size: 1.2rem;
+        padding: 6px 14px;
+    }
+
+    .nutrition-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+    }
+
+    .nutrient-item {
+        padding: 12px 8px;
+    }
+
+    .nutrient-value {
+        font-size: 1.1rem;
+    }
+
+    .nutrient-label {
+        font-size: 0.7rem;
+    }
+}
+
+@media (max-width: 380px) {
+    .nutrition-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* --- Utility --- */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}
+
+/* --- History Section --- */
+.history-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 16px;
+    background: var(--white);
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(0,0,0,0.04);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    font-size: 0.9rem;
+}
+
+.history-item:hover {
+    background: var(--green-light);
+    transform: translateX(4px);
+}
+
+.history-calories {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 600;
+    color: var(--orange-saffron);
+}

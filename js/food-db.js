@@ -1,0 +1,225 @@
+/* ============================================
+   DesiCalorie Tracker — Indian Food Database
+   100+ Indian dishes with nutritional data
+   No API key required!
+   ============================================ */
+
+const INDIAN_FOOD_DB = [
+    // ─── Breads ──────────────────────────────
+    { name: "Roti", serving: "1 piece (40g)", calories: 104, protein: 3.0, carbs: 18.0, fat: 2.5, fiber: 1.5, sugar: 0.5, sodium: 120 },
+    { name: "Chapati", serving: "1 piece (40g)", calories: 104, protein: 3.0, carbs: 18.0, fat: 2.5, fiber: 1.5, sugar: 0.5, sodium: 120 },
+    { name: "Naan", serving: "1 piece (90g)", calories: 262, protein: 8.7, carbs: 45.0, fat: 5.1, fiber: 1.8, sugar: 3.2, sodium: 418 },
+    { name: "Butter Naan", serving: "1 piece (95g)", calories: 310, protein: 8.5, carbs: 44.0, fat: 11.0, fiber: 1.6, sugar: 3.5, sodium: 430 },
+    { name: "Garlic Naan", serving: "1 piece (95g)", calories: 300, protein: 9.0, carbs: 45.0, fat: 9.5, fiber: 1.8, sugar: 3.0, sodium: 440 },
+    { name: "Tandoori Roti", serving: "1 piece (50g)", calories: 120, protein: 3.5, carbs: 22.0, fat: 2.0, fiber: 1.8, sugar: 0.5, sodium: 150 },
+    { name: "Paratha", serving: "1 piece (80g)", calories: 260, protein: 5.0, carbs: 36.0, fat: 10.0, fiber: 2.0, sugar: 1.0, sodium: 290 },
+    { name: "Aloo Paratha", serving: "1 piece (120g)", calories: 300, protein: 6.0, carbs: 40.0, fat: 13.0, fiber: 2.5, sugar: 1.5, sodium: 340 },
+    { name: "Gobi Paratha", serving: "1 piece (110g)", calories: 270, protein: 5.5, carbs: 36.0, fat: 11.5, fiber: 3.0, sugar: 1.5, sodium: 310 },
+    { name: "Methi Paratha", serving: "1 piece (100g)", calories: 250, protein: 5.8, carbs: 34.0, fat: 10.5, fiber: 3.2, sugar: 1.0, sodium: 300 },
+    { name: "Laccha Paratha", serving: "1 piece (90g)", calories: 320, protein: 5.5, carbs: 38.0, fat: 16.0, fiber: 1.8, sugar: 1.0, sodium: 280 },
+    { name: "Puri", serving: "1 piece (30g)", calories: 150, protein: 2.5, carbs: 16.0, fat: 9.0, fiber: 0.8, sugar: 0.3, sodium: 130 },
+    { name: "Bhatura", serving: "1 piece (100g)", calories: 330, protein: 6.0, carbs: 40.0, fat: 16.5, fiber: 1.5, sugar: 2.0, sodium: 350 },
+    { name: "Kulcha", serving: "1 piece (85g)", calories: 290, protein: 7.0, carbs: 42.0, fat: 10.0, fiber: 1.5, sugar: 2.5, sodium: 380 },
+    { name: "Amritsari Kulcha", serving: "1 piece (100g)", calories: 320, protein: 7.5, carbs: 44.0, fat: 12.5, fiber: 2.0, sugar: 2.0, sodium: 400 },
+    { name: "Rumali Roti", serving: "1 piece (50g)", calories: 130, protein: 3.5, carbs: 24.0, fat: 2.0, fiber: 1.2, sugar: 0.5, sodium: 160 },
+    { name: "Missi Roti", serving: "1 piece (60g)", calories: 165, protein: 5.5, carbs: 24.0, fat: 5.0, fiber: 2.8, sugar: 1.0, sodium: 200 },
+    { name: "Makki Ki Roti", serving: "1 piece (80g)", calories: 180, protein: 3.5, carbs: 32.0, fat: 4.5, fiber: 3.0, sugar: 1.0, sodium: 170 },
+    { name: "Thepla", serving: "1 piece (45g)", calories: 135, protein: 3.5, carbs: 18.0, fat: 5.5, fiber: 2.0, sugar: 0.8, sodium: 190 },
+
+    // ─── Rice Dishes ─────────────────────────
+    { name: "Steamed Rice", serving: "1 cup (200g)", calories: 242, protein: 4.4, carbs: 53.0, fat: 0.4, fiber: 0.6, sugar: 0.1, sodium: 2 },
+    { name: "Jeera Rice", serving: "1 cup (200g)", calories: 280, protein: 4.8, carbs: 50.0, fat: 6.5, fiber: 1.0, sugar: 0.3, sodium: 320 },
+    { name: "Chicken Biryani", serving: "1 plate (350g)", calories: 490, protein: 24.0, carbs: 56.0, fat: 18.0, fiber: 2.5, sugar: 2.0, sodium: 680 },
+    { name: "Mutton Biryani", serving: "1 plate (350g)", calories: 520, protein: 26.0, carbs: 55.0, fat: 21.0, fiber: 2.5, sugar: 2.0, sodium: 710 },
+    { name: "Veg Biryani", serving: "1 plate (300g)", calories: 380, protein: 8.0, carbs: 58.0, fat: 12.0, fiber: 4.0, sugar: 3.0, sodium: 590 },
+    { name: "Egg Biryani", serving: "1 plate (350g)", calories: 440, protein: 18.0, carbs: 55.0, fat: 16.0, fiber: 2.5, sugar: 2.0, sodium: 650 },
+    { name: "Hyderabadi Biryani", serving: "1 plate (350g)", calories: 510, protein: 25.0, carbs: 55.0, fat: 20.0, fiber: 2.5, sugar: 2.0, sodium: 700 },
+    { name: "Pulao", serving: "1 cup (200g)", calories: 290, protein: 5.5, carbs: 48.0, fat: 8.0, fiber: 2.0, sugar: 1.5, sodium: 400 },
+    { name: "Veg Pulao", serving: "1 cup (200g)", calories: 270, protein: 5.0, carbs: 46.0, fat: 7.5, fiber: 2.5, sugar: 2.0, sodium: 380 },
+    { name: "Lemon Rice", serving: "1 cup (200g)", calories: 265, protein: 4.5, carbs: 50.0, fat: 5.0, fiber: 1.5, sugar: 0.8, sodium: 350 },
+    { name: "Curd Rice", serving: "1 cup (250g)", calories: 230, protein: 6.0, carbs: 40.0, fat: 5.0, fiber: 0.8, sugar: 3.0, sodium: 280 },
+    { name: "Khichdi", serving: "1 cup (250g)", calories: 200, protein: 7.0, carbs: 32.0, fat: 5.0, fiber: 3.0, sugar: 1.0, sodium: 350 },
+    { name: "Tahari", serving: "1 cup (200g)", calories: 280, protein: 5.0, carbs: 48.0, fat: 7.0, fiber: 2.5, sugar: 1.5, sodium: 370 },
+
+    // ─── Dal / Lentils ───────────────────────
+    { name: "Dal Makhani", serving: "1 cup (250g)", calories: 330, protein: 14.0, carbs: 36.0, fat: 14.0, fiber: 6.0, sugar: 3.0, sodium: 580 },
+    { name: "Dal Tadka", serving: "1 cup (250g)", calories: 220, protein: 12.0, carbs: 30.0, fat: 6.5, fiber: 5.5, sugar: 2.0, sodium: 480 },
+    { name: "Dal Fry", serving: "1 cup (250g)", calories: 230, protein: 12.5, carbs: 28.0, fat: 7.5, fiber: 5.0, sugar: 2.5, sodium: 500 },
+    { name: "Toor Dal", serving: "1 cup (250g)", calories: 200, protein: 13.0, carbs: 28.0, fat: 4.5, fiber: 5.0, sugar: 2.0, sodium: 420 },
+    { name: "Moong Dal", serving: "1 cup (250g)", calories: 190, protein: 12.0, carbs: 26.0, fat: 4.0, fiber: 4.5, sugar: 1.5, sodium: 400 },
+    { name: "Chana Dal", serving: "1 cup (250g)", calories: 250, protein: 14.0, carbs: 34.0, fat: 6.0, fiber: 7.0, sugar: 2.0, sodium: 440 },
+    { name: "Masoor Dal", serving: "1 cup (250g)", calories: 210, protein: 13.0, carbs: 30.0, fat: 4.5, fiber: 5.5, sugar: 2.0, sodium: 430 },
+    { name: "Sambar", serving: "1 cup (250g)", calories: 180, protein: 8.0, carbs: 24.0, fat: 6.0, fiber: 5.0, sugar: 3.0, sodium: 520 },
+    { name: "Rasam", serving: "1 cup (200g)", calories: 90, protein: 3.0, carbs: 14.0, fat: 2.5, fiber: 2.0, sugar: 2.0, sodium: 600 },
+
+    // ─── Paneer Dishes ───────────────────────
+    { name: "Paneer Butter Masala", serving: "1 cup (250g)", calories: 400, protein: 16.0, carbs: 18.0, fat: 30.0, fiber: 3.0, sugar: 6.0, sodium: 620 },
+    { name: "Paneer Tikka", serving: "6 pieces (200g)", calories: 320, protein: 18.0, carbs: 10.0, fat: 24.0, fiber: 2.0, sugar: 3.0, sodium: 480 },
+    { name: "Paneer Tikka Masala", serving: "1 cup (250g)", calories: 380, protein: 17.0, carbs: 16.0, fat: 28.0, fiber: 3.0, sugar: 5.0, sodium: 590 },
+    { name: "Palak Paneer", serving: "1 cup (250g)", calories: 330, protein: 15.0, carbs: 14.0, fat: 24.0, fiber: 4.0, sugar: 3.5, sodium: 550 },
+    { name: "Kadai Paneer", serving: "1 cup (250g)", calories: 370, protein: 16.0, carbs: 15.0, fat: 28.0, fiber: 3.5, sugar: 4.0, sodium: 560 },
+    { name: "Paneer Bhurji", serving: "1 cup (200g)", calories: 340, protein: 18.0, carbs: 8.0, fat: 26.0, fiber: 2.0, sugar: 3.0, sodium: 500 },
+    { name: "Shahi Paneer", serving: "1 cup (250g)", calories: 410, protein: 15.0, carbs: 20.0, fat: 30.0, fiber: 3.0, sugar: 7.0, sodium: 600 },
+    { name: "Paneer Do Pyaza", serving: "1 cup (250g)", calories: 350, protein: 15.0, carbs: 16.0, fat: 26.0, fiber: 3.0, sugar: 5.0, sodium: 540 },
+    { name: "Matar Paneer", serving: "1 cup (250g)", calories: 340, protein: 15.0, carbs: 20.0, fat: 22.0, fiber: 4.0, sugar: 5.0, sodium: 530 },
+    { name: "Paneer Lababdar", serving: "1 cup (250g)", calories: 420, protein: 16.0, carbs: 22.0, fat: 30.0, fiber: 3.0, sugar: 6.5, sodium: 610 },
+
+    // ─── Chicken Dishes ──────────────────────
+    { name: "Butter Chicken", serving: "1 cup (250g)", calories: 440, protein: 28.0, carbs: 14.0, fat: 30.0, fiber: 2.0, sugar: 5.0, sodium: 680 },
+    { name: "Chicken Tikka", serving: "6 pieces (200g)", calories: 260, protein: 32.0, carbs: 6.0, fat: 12.0, fiber: 1.5, sugar: 2.0, sodium: 520 },
+    { name: "Chicken Tikka Masala", serving: "1 cup (250g)", calories: 400, protein: 26.0, carbs: 16.0, fat: 26.0, fiber: 2.5, sugar: 5.0, sodium: 650 },
+    { name: "Tandoori Chicken", serving: "1 leg piece (150g)", calories: 260, protein: 30.0, carbs: 4.0, fat: 14.0, fiber: 0.5, sugar: 1.0, sodium: 580 },
+    { name: "Chicken Curry", serving: "1 cup (250g)", calories: 360, protein: 25.0, carbs: 12.0, fat: 24.0, fiber: 2.5, sugar: 3.5, sodium: 600 },
+    { name: "Chicken Korma", serving: "1 cup (250g)", calories: 430, protein: 24.0, carbs: 18.0, fat: 30.0, fiber: 2.0, sugar: 5.0, sodium: 640 },
+    { name: "Chicken Malai Tikka", serving: "6 pieces (200g)", calories: 320, protein: 28.0, carbs: 6.0, fat: 20.0, fiber: 1.0, sugar: 2.0, sodium: 500 },
+    { name: "Chicken Keema", serving: "1 cup (200g)", calories: 310, protein: 24.0, carbs: 8.0, fat: 20.0, fiber: 2.0, sugar: 2.5, sodium: 550 },
+    { name: "Chicken Do Pyaza", serving: "1 cup (250g)", calories: 350, protein: 26.0, carbs: 14.0, fat: 22.0, fiber: 2.5, sugar: 4.0, sodium: 580 },
+    { name: "Chicken Chettinad", serving: "1 cup (250g)", calories: 380, protein: 27.0, carbs: 12.0, fat: 26.0, fiber: 3.0, sugar: 3.0, sodium: 620 },
+
+    // ─── Mutton / Lamb ───────────────────────
+    { name: "Mutton Curry", serving: "1 cup (250g)", calories: 420, protein: 28.0, carbs: 10.0, fat: 30.0, fiber: 2.0, sugar: 3.0, sodium: 640 },
+    { name: "Mutton Rogan Josh", serving: "1 cup (250g)", calories: 400, protein: 28.0, carbs: 12.0, fat: 28.0, fiber: 2.5, sugar: 3.0, sodium: 620 },
+    { name: "Keema", serving: "1 cup (200g)", calories: 350, protein: 24.0, carbs: 10.0, fat: 24.0, fiber: 2.0, sugar: 2.5, sodium: 570 },
+    { name: "Mutton Korma", serving: "1 cup (250g)", calories: 460, protein: 26.0, carbs: 16.0, fat: 34.0, fiber: 2.0, sugar: 4.0, sodium: 660 },
+    { name: "Nihari", serving: "1 cup (250g)", calories: 480, protein: 30.0, carbs: 12.0, fat: 35.0, fiber: 1.5, sugar: 2.0, sodium: 700 },
+
+    // ─── Egg Dishes ──────────────────────────
+    { name: "Egg Curry", serving: "2 eggs (250g)", calories: 280, protein: 16.0, carbs: 10.0, fat: 20.0, fiber: 2.0, sugar: 3.0, sodium: 520 },
+    { name: "Omelette", serving: "2 eggs (120g)", calories: 190, protein: 12.0, carbs: 2.0, fat: 15.0, fiber: 0.3, sugar: 0.5, sodium: 380 },
+    { name: "Anda Bhurji", serving: "2 eggs (150g)", calories: 220, protein: 13.0, carbs: 4.0, fat: 17.0, fiber: 1.0, sugar: 1.5, sodium: 420 },
+    { name: "Boiled Egg", serving: "1 egg (50g)", calories: 78, protein: 6.3, carbs: 0.6, fat: 5.3, fiber: 0, sugar: 0.6, sodium: 62 },
+    { name: "Egg Bhurji", serving: "2 eggs (150g)", calories: 220, protein: 13.0, carbs: 4.0, fat: 17.0, fiber: 1.0, sugar: 1.5, sodium: 420 },
+
+    // ─── Veg Curries / Sabzi ─────────────────
+    { name: "Aloo Gobi", serving: "1 cup (200g)", calories: 180, protein: 4.0, carbs: 22.0, fat: 9.0, fiber: 4.0, sugar: 3.0, sodium: 420 },
+    { name: "Baingan Bharta", serving: "1 cup (200g)", calories: 160, protein: 3.5, carbs: 16.0, fat: 9.5, fiber: 5.0, sugar: 4.0, sodium: 380 },
+    { name: "Bhindi Masala", serving: "1 cup (180g)", calories: 150, protein: 3.0, carbs: 14.0, fat: 9.5, fiber: 4.0, sugar: 2.5, sodium: 360 },
+    { name: "Chole", serving: "1 cup (250g)", calories: 310, protein: 12.0, carbs: 40.0, fat: 12.0, fiber: 8.0, sugar: 4.0, sodium: 580 },
+    { name: "Chole Bhature", serving: "1 plate (350g)", calories: 640, protein: 18.0, carbs: 80.0, fat: 28.0, fiber: 9.5, sugar: 6.0, sodium: 930 },
+    { name: "Rajma", serving: "1 cup (250g)", calories: 290, protein: 14.0, carbs: 38.0, fat: 8.0, fiber: 10.0, sugar: 3.0, sodium: 550 },
+    { name: "Rajma Chawal", serving: "1 plate (400g)", calories: 530, protein: 18.0, carbs: 86.0, fat: 10.0, fiber: 11.0, sugar: 4.0, sodium: 620 },
+    { name: "Malai Kofta", serving: "3 pieces (250g)", calories: 420, protein: 10.0, carbs: 28.0, fat: 30.0, fiber: 3.0, sugar: 6.0, sodium: 560 },
+    { name: "Aloo Matar", serving: "1 cup (200g)", calories: 200, protein: 5.5, carbs: 28.0, fat: 7.5, fiber: 4.5, sugar: 3.5, sodium: 440 },
+    { name: "Mixed Veg", serving: "1 cup (200g)", calories: 170, protein: 4.5, carbs: 20.0, fat: 8.0, fiber: 4.5, sugar: 3.5, sodium: 400 },
+    { name: "Dum Aloo", serving: "1 cup (250g)", calories: 290, protein: 5.0, carbs: 32.0, fat: 16.0, fiber: 3.5, sugar: 4.0, sodium: 480 },
+    { name: "Mushroom Masala", serving: "1 cup (200g)", calories: 180, protein: 5.0, carbs: 14.0, fat: 12.0, fiber: 3.0, sugar: 3.5, sodium: 440 },
+    { name: "Sarson Ka Saag", serving: "1 cup (200g)", calories: 190, protein: 5.0, carbs: 12.0, fat: 14.0, fiber: 5.0, sugar: 2.0, sodium: 380 },
+    { name: "Lauki Sabzi", serving: "1 cup (200g)", calories: 110, protein: 2.5, carbs: 12.0, fat: 6.0, fiber: 2.5, sugar: 3.0, sodium: 350 },
+    { name: "Tinda Masala", serving: "1 cup (200g)", calories: 120, protein: 2.5, carbs: 12.0, fat: 7.0, fiber: 2.5, sugar: 3.0, sodium: 340 },
+    { name: "Kadhi", serving: "1 cup (250g)", calories: 200, protein: 6.0, carbs: 16.0, fat: 12.0, fiber: 2.0, sugar: 3.0, sodium: 480 },
+    { name: "Kadhi Pakora", serving: "1 cup (300g)", calories: 280, protein: 8.0, carbs: 22.0, fat: 18.0, fiber: 3.0, sugar: 3.5, sodium: 520 },
+    { name: "Navratan Korma", serving: "1 cup (250g)", calories: 350, protein: 8.0, carbs: 28.0, fat: 22.0, fiber: 4.0, sugar: 8.0, sodium: 500 },
+
+    // ─── South Indian ────────────────────────
+    { name: "Masala Dosa", serving: "1 piece (200g)", calories: 370, protein: 7.0, carbs: 50.0, fat: 16.0, fiber: 3.0, sugar: 3.0, sodium: 480 },
+    { name: "Plain Dosa", serving: "1 piece (120g)", calories: 230, protein: 4.5, carbs: 36.0, fat: 8.0, fiber: 1.5, sugar: 1.0, sodium: 320 },
+    { name: "Rava Dosa", serving: "1 piece (130g)", calories: 250, protein: 4.0, carbs: 35.0, fat: 10.5, fiber: 1.5, sugar: 1.0, sodium: 380 },
+    { name: "Idli", serving: "2 pieces (120g)", calories: 150, protein: 4.0, carbs: 30.0, fat: 0.5, fiber: 1.5, sugar: 0.5, sodium: 280 },
+    { name: "Medu Vada", serving: "2 pieces (100g)", calories: 310, protein: 8.0, carbs: 28.0, fat: 18.0, fiber: 3.0, sugar: 1.5, sodium: 350 },
+    { name: "Uttapam", serving: "1 piece (180g)", calories: 260, protein: 6.0, carbs: 38.0, fat: 9.0, fiber: 3.0, sugar: 2.5, sodium: 400 },
+    { name: "Upma", serving: "1 cup (200g)", calories: 230, protein: 5.0, carbs: 34.0, fat: 8.5, fiber: 2.5, sugar: 1.5, sodium: 420 },
+    { name: "Pongal", serving: "1 cup (250g)", calories: 280, protein: 7.0, carbs: 42.0, fat: 9.0, fiber: 2.0, sugar: 1.0, sodium: 380 },
+    { name: "Appam", serving: "1 piece (80g)", calories: 120, protein: 2.0, carbs: 22.0, fat: 2.5, fiber: 0.8, sugar: 1.5, sodium: 160 },
+    { name: "Pesarattu", serving: "1 piece (120g)", calories: 160, protein: 6.0, carbs: 24.0, fat: 4.5, fiber: 3.0, sugar: 1.0, sodium: 280 },
+
+    // ─── Snacks / Street Food ────────────────
+    { name: "Samosa", serving: "1 piece (80g)", calories: 260, protein: 4.0, carbs: 28.0, fat: 15.0, fiber: 2.0, sugar: 1.5, sodium: 320 },
+    { name: "Kachori", serving: "1 piece (60g)", calories: 240, protein: 4.0, carbs: 24.0, fat: 14.5, fiber: 2.0, sugar: 1.0, sodium: 280 },
+    { name: "Pakora", serving: "4 pieces (80g)", calories: 200, protein: 4.0, carbs: 18.0, fat: 12.5, fiber: 2.0, sugar: 1.0, sodium: 300 },
+    { name: "Onion Pakora", serving: "4 pieces (80g)", calories: 210, protein: 3.5, carbs: 20.0, fat: 13.0, fiber: 2.0, sugar: 1.5, sodium: 310 },
+    { name: "Pani Puri", serving: "6 pieces (150g)", calories: 220, protein: 4.0, carbs: 38.0, fat: 6.0, fiber: 3.0, sugar: 4.0, sodium: 540 },
+    { name: "Gol Gappe", serving: "6 pieces (150g)", calories: 220, protein: 4.0, carbs: 38.0, fat: 6.0, fiber: 3.0, sugar: 4.0, sodium: 540 },
+    { name: "Sev Puri", serving: "4 pieces (120g)", calories: 200, protein: 4.0, carbs: 28.0, fat: 8.0, fiber: 2.5, sugar: 3.0, sodium: 420 },
+    { name: "Bhel Puri", serving: "1 plate (150g)", calories: 250, protein: 5.0, carbs: 38.0, fat: 8.5, fiber: 3.0, sugar: 4.0, sodium: 500 },
+    { name: "Dahi Puri", serving: "4 pieces (160g)", calories: 240, protein: 5.0, carbs: 34.0, fat: 9.0, fiber: 2.5, sugar: 5.0, sodium: 420 },
+    { name: "Aloo Tikki", serving: "2 pieces (120g)", calories: 280, protein: 4.0, carbs: 32.0, fat: 15.0, fiber: 3.0, sugar: 2.0, sodium: 400 },
+    { name: "Vada Pav", serving: "1 piece (150g)", calories: 310, protein: 6.0, carbs: 40.0, fat: 14.0, fiber: 3.0, sugar: 2.5, sodium: 480 },
+    { name: "Pav Bhaji", serving: "1 plate (300g)", calories: 420, protein: 10.0, carbs: 52.0, fat: 19.0, fiber: 5.0, sugar: 6.0, sodium: 680 },
+    { name: "Dahi Vada", serving: "2 pieces (180g)", calories: 220, protein: 7.0, carbs: 28.0, fat: 9.0, fiber: 2.5, sugar: 4.0, sodium: 400 },
+    { name: "Dhokla", serving: "3 pieces (100g)", calories: 180, protein: 6.0, carbs: 26.0, fat: 5.5, fiber: 2.0, sugar: 3.0, sodium: 350 },
+    { name: "Khandvi", serving: "4 pieces (80g)", calories: 140, protein: 5.0, carbs: 18.0, fat: 5.0, fiber: 1.5, sugar: 2.0, sodium: 280 },
+    { name: "Dabeli", serving: "1 piece (120g)", calories: 280, protein: 5.0, carbs: 38.0, fat: 12.0, fiber: 3.0, sugar: 5.0, sodium: 420 },
+    { name: "Poha", serving: "1 cup (200g)", calories: 250, protein: 4.5, carbs: 42.0, fat: 7.5, fiber: 2.5, sugar: 2.0, sodium: 380 },
+    { name: "Misal Pav", serving: "1 plate (300g)", calories: 400, protein: 14.0, carbs: 52.0, fat: 15.0, fiber: 8.0, sugar: 4.0, sodium: 620 },
+    { name: "Ragda Pattice", serving: "1 plate (250g)", calories: 350, protein: 8.0, carbs: 48.0, fat: 14.0, fiber: 5.0, sugar: 4.0, sodium: 550 },
+    { name: "Chaat", serving: "1 plate (150g)", calories: 240, protein: 5.0, carbs: 36.0, fat: 8.0, fiber: 3.0, sugar: 5.0, sodium: 480 },
+    { name: "Papdi Chaat", serving: "1 plate (150g)", calories: 260, protein: 5.0, carbs: 34.0, fat: 11.0, fiber: 2.5, sugar: 5.0, sodium: 460 },
+
+    // ─── Sweets / Desserts ───────────────────
+    { name: "Gulab Jamun", serving: "2 pieces (80g)", calories: 300, protein: 3.5, carbs: 44.0, fat: 13.0, fiber: 0.5, sugar: 36.0, sodium: 80 },
+    { name: "Rasgulla", serving: "2 pieces (100g)", calories: 230, protein: 4.0, carbs: 42.0, fat: 5.0, fiber: 0, sugar: 38.0, sodium: 60 },
+    { name: "Rasmalai", serving: "2 pieces (120g)", calories: 280, protein: 6.0, carbs: 36.0, fat: 12.0, fiber: 0, sugar: 32.0, sodium: 90 },
+    { name: "Jalebi", serving: "3 pieces (60g)", calories: 300, protein: 2.0, carbs: 52.0, fat: 10.0, fiber: 0.3, sugar: 42.0, sodium: 40 },
+    { name: "Kheer", serving: "1 cup (200g)", calories: 280, protein: 6.0, carbs: 40.0, fat: 11.0, fiber: 0.5, sugar: 30.0, sodium: 100 },
+    { name: "Rice Kheer", serving: "1 cup (200g)", calories: 280, protein: 6.0, carbs: 40.0, fat: 11.0, fiber: 0.5, sugar: 30.0, sodium: 100 },
+    { name: "Gajar Ka Halwa", serving: "1 cup (200g)", calories: 380, protein: 6.0, carbs: 48.0, fat: 18.0, fiber: 3.0, sugar: 38.0, sodium: 80 },
+    { name: "Moong Dal Halwa", serving: "1 cup (150g)", calories: 400, protein: 8.0, carbs: 42.0, fat: 22.0, fiber: 2.0, sugar: 34.0, sodium: 60 },
+    { name: "Laddu", serving: "1 piece (40g)", calories: 180, protein: 3.0, carbs: 24.0, fat: 8.5, fiber: 1.0, sugar: 18.0, sodium: 30 },
+    { name: "Besan Laddu", serving: "1 piece (40g)", calories: 190, protein: 3.5, carbs: 22.0, fat: 10.0, fiber: 1.5, sugar: 16.0, sodium: 25 },
+    { name: "Motichoor Laddu", serving: "1 piece (40g)", calories: 175, protein: 2.5, carbs: 26.0, fat: 7.0, fiber: 0.5, sugar: 20.0, sodium: 35 },
+    { name: "Barfi", serving: "1 piece (30g)", calories: 140, protein: 2.5, carbs: 18.0, fat: 7.0, fiber: 0, sugar: 16.0, sodium: 30 },
+    { name: "Kaju Katli", serving: "2 pieces (40g)", calories: 200, protein: 4.0, carbs: 22.0, fat: 11.0, fiber: 0.5, sugar: 18.0, sodium: 20 },
+    { name: "Peda", serving: "2 pieces (40g)", calories: 180, protein: 3.5, carbs: 24.0, fat: 8.0, fiber: 0, sugar: 20.0, sodium: 35 },
+    { name: "Rabri", serving: "1 cup (150g)", calories: 340, protein: 8.0, carbs: 30.0, fat: 22.0, fiber: 0, sugar: 26.0, sodium: 110 },
+    { name: "Kulfi", serving: "1 piece (80g)", calories: 180, protein: 3.5, carbs: 22.0, fat: 9.0, fiber: 0, sugar: 18.0, sodium: 50 },
+    { name: "Malpua", serving: "2 pieces (100g)", calories: 350, protein: 4.0, carbs: 48.0, fat: 16.0, fiber: 1.0, sugar: 30.0, sodium: 120 },
+    { name: "Sandesh", serving: "2 pieces (50g)", calories: 160, protein: 4.0, carbs: 22.0, fat: 6.0, fiber: 0, sugar: 18.0, sodium: 40 },
+    { name: "Mysore Pak", serving: "1 piece (40g)", calories: 220, protein: 3.0, carbs: 24.0, fat: 13.0, fiber: 1.0, sugar: 18.0, sodium: 30 },
+    { name: "Payasam", serving: "1 cup (200g)", calories: 300, protein: 5.0, carbs: 44.0, fat: 12.0, fiber: 1.0, sugar: 32.0, sodium: 90 },
+    { name: "Shrikhand", serving: "1 cup (150g)", calories: 280, protein: 6.0, carbs: 38.0, fat: 12.0, fiber: 0, sugar: 32.0, sodium: 70 },
+
+    // ─── Drinks / Beverages ──────────────────
+    { name: "Masala Chai", serving: "1 cup (200ml)", calories: 90, protein: 2.5, carbs: 14.0, fat: 2.5, fiber: 0, sugar: 12.0, sodium: 30 },
+    { name: "Chai", serving: "1 cup (200ml)", calories: 90, protein: 2.5, carbs: 14.0, fat: 2.5, fiber: 0, sugar: 12.0, sodium: 30 },
+    { name: "Tea", serving: "1 cup (200ml)", calories: 90, protein: 2.5, carbs: 14.0, fat: 2.5, fiber: 0, sugar: 12.0, sodium: 30 },
+    { name: "Lassi", serving: "1 glass (250ml)", calories: 220, protein: 5.0, carbs: 34.0, fat: 7.0, fiber: 0, sugar: 30.0, sodium: 80 },
+    { name: "Sweet Lassi", serving: "1 glass (250ml)", calories: 240, protein: 5.0, carbs: 38.0, fat: 7.0, fiber: 0, sugar: 34.0, sodium: 80 },
+    { name: "Mango Lassi", serving: "1 glass (250ml)", calories: 260, protein: 5.0, carbs: 42.0, fat: 7.5, fiber: 1.0, sugar: 36.0, sodium: 85 },
+    { name: "Chaas", serving: "1 glass (250ml)", calories: 60, protein: 3.0, carbs: 6.0, fat: 2.5, fiber: 0, sugar: 4.0, sodium: 280 },
+    { name: "Buttermilk", serving: "1 glass (250ml)", calories: 60, protein: 3.0, carbs: 6.0, fat: 2.5, fiber: 0, sugar: 4.0, sodium: 280 },
+    { name: "Nimbu Pani", serving: "1 glass (250ml)", calories: 80, protein: 0.5, carbs: 20.0, fat: 0, fiber: 0, sugar: 18.0, sodium: 200 },
+    { name: "Jaljeera", serving: "1 glass (250ml)", calories: 50, protein: 0.5, carbs: 12.0, fat: 0.2, fiber: 0.5, sugar: 8.0, sodium: 350 },
+    { name: "Aam Panna", serving: "1 glass (250ml)", calories: 100, protein: 0.5, carbs: 24.0, fat: 0.2, fiber: 1.0, sugar: 20.0, sodium: 250 },
+    { name: "Thandai", serving: "1 glass (250ml)", calories: 280, protein: 6.0, carbs: 36.0, fat: 12.0, fiber: 1.5, sugar: 28.0, sodium: 80 },
+    { name: "Badam Milk", serving: "1 glass (250ml)", calories: 220, protein: 7.0, carbs: 28.0, fat: 9.0, fiber: 1.0, sugar: 24.0, sodium: 90 },
+    { name: "Filter Coffee", serving: "1 cup (150ml)", calories: 80, protein: 2.0, carbs: 10.0, fat: 3.0, fiber: 0, sugar: 8.0, sodium: 30 },
+    { name: "Sugarcane Juice", serving: "1 glass (250ml)", calories: 180, protein: 0.5, carbs: 44.0, fat: 0, fiber: 0, sugar: 40.0, sodium: 30 },
+
+    // ─── Miscellaneous / Accompaniments ──────
+    { name: "Raita", serving: "1 cup (150g)", calories: 90, protein: 3.5, carbs: 8.0, fat: 5.0, fiber: 0.5, sugar: 4.0, sodium: 300 },
+    { name: "Boondi Raita", serving: "1 cup (150g)", calories: 120, protein: 4.0, carbs: 12.0, fat: 6.0, fiber: 0.5, sugar: 4.0, sodium: 320 },
+    { name: "Pickle", serving: "1 tbsp (15g)", calories: 25, protein: 0.3, carbs: 2.0, fat: 2.0, fiber: 0.5, sugar: 0.5, sodium: 480 },
+    { name: "Papad", serving: "1 piece (15g)", calories: 50, protein: 2.5, carbs: 7.0, fat: 1.5, fiber: 1.0, sugar: 0.3, sodium: 350 },
+    { name: "Chutney", serving: "2 tbsp (30g)", calories: 30, protein: 0.5, carbs: 6.0, fat: 0.5, fiber: 1.0, sugar: 3.0, sodium: 280 },
+    { name: "Coconut Chutney", serving: "2 tbsp (30g)", calories: 50, protein: 0.8, carbs: 4.0, fat: 3.5, fiber: 1.5, sugar: 1.5, sodium: 200 },
+    { name: "Mint Chutney", serving: "2 tbsp (30g)", calories: 15, protein: 0.5, carbs: 2.5, fat: 0.3, fiber: 0.8, sugar: 1.0, sodium: 250 },
+    { name: "Tamarind Chutney", serving: "2 tbsp (30g)", calories: 45, protein: 0.3, carbs: 10.0, fat: 0.2, fiber: 0.5, sugar: 8.0, sodium: 220 },
+
+    // ─── Thali / Combos ──────────────────────
+    { name: "Thali", serving: "1 plate (full)", calories: 800, protein: 22.0, carbs: 110.0, fat: 28.0, fiber: 10.0, sugar: 8.0, sodium: 1200 },
+    { name: "Veg Thali", serving: "1 plate (full)", calories: 750, protein: 18.0, carbs: 105.0, fat: 26.0, fiber: 12.0, sugar: 8.0, sodium: 1100 },
+    { name: "Non Veg Thali", serving: "1 plate (full)", calories: 900, protein: 30.0, carbs: 100.0, fat: 38.0, fiber: 8.0, sugar: 6.0, sodium: 1350 },
+    { name: "South Indian Thali", serving: "1 plate (full)", calories: 720, protein: 16.0, carbs: 110.0, fat: 22.0, fiber: 10.0, sugar: 6.0, sodium: 1050 },
+
+    // ─── Fish / Seafood ──────────────────────
+    { name: "Fish Curry", serving: "1 cup (250g)", calories: 300, protein: 24.0, carbs: 10.0, fat: 18.0, fiber: 2.0, sugar: 3.0, sodium: 560 },
+    { name: "Fish Fry", serving: "1 piece (120g)", calories: 250, protein: 20.0, carbs: 10.0, fat: 15.0, fiber: 0.5, sugar: 0.5, sodium: 400 },
+    { name: "Prawn Curry", serving: "1 cup (250g)", calories: 280, protein: 22.0, carbs: 12.0, fat: 16.0, fiber: 2.0, sugar: 3.0, sodium: 600 },
+    { name: "Prawn Masala", serving: "1 cup (250g)", calories: 300, protein: 24.0, carbs: 14.0, fat: 17.0, fiber: 2.5, sugar: 3.5, sodium: 620 },
+    { name: "Fish Tikka", serving: "4 pieces (150g)", calories: 200, protein: 22.0, carbs: 5.0, fat: 10.0, fiber: 1.0, sugar: 1.5, sodium: 450 },
+
+    // ─── More Everyday Items ─────────────────
+    { name: "Maggi", serving: "1 pack (70g cooked)", calories: 310, protein: 7.0, carbs: 42.0, fat: 13.0, fiber: 2.0, sugar: 1.0, sodium: 900 },
+    { name: "Bread", serving: "2 slices (50g)", calories: 130, protein: 4.0, carbs: 24.0, fat: 1.5, fiber: 1.5, sugar: 2.5, sodium: 250 },
+    { name: "Butter", serving: "1 tbsp (14g)", calories: 100, protein: 0.1, carbs: 0, fat: 11.5, fiber: 0, sugar: 0, sodium: 90 },
+    { name: "Ghee", serving: "1 tbsp (14g)", calories: 120, protein: 0, carbs: 0, fat: 14.0, fiber: 0, sugar: 0, sodium: 0 },
+    { name: "Paneer", serving: "100g", calories: 265, protein: 18.0, carbs: 4.0, fat: 20.0, fiber: 0, sugar: 1.0, sodium: 20 },
+    { name: "Curd", serving: "1 cup (200g)", calories: 120, protein: 6.0, carbs: 10.0, fat: 6.0, fiber: 0, sugar: 8.0, sodium: 80 },
+    { name: "Dahi", serving: "1 cup (200g)", calories: 120, protein: 6.0, carbs: 10.0, fat: 6.0, fiber: 0, sugar: 8.0, sodium: 80 },
+    { name: "Milk", serving: "1 glass (250ml)", calories: 150, protein: 8.0, carbs: 12.0, fat: 8.0, fiber: 0, sugar: 12.0, sodium: 110 },
+];
+
+// Export for use
+if (typeof module !== 'undefined' && module.exports) {
+    module.exports = INDIAN_FOOD_DB;
+}
